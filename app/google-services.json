@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "881159718502",
+    "project_id": "mental-mobile",
+    "storage_bucket": "mental-mobile.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:881159718502:android:f3a15dd1d7af76b9f14fa7",
+        "android_client_info": {
+          "package_name": "mentalpro.mentalmobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA_T2BQbreyesj_8amKjhvYLhD0R_KM_tQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
+
