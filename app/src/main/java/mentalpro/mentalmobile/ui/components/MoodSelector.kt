@@ -25,6 +25,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.DialogProperties
 import mentalpro.mentalmobile.data.MoodEntry
+import mentalpro.mentalmobile.ui.components.getEmotionType
+import mentalpro.mentalmobile.ui.components.AnimatedEmotion
 
 data class EmotionOption(
     val emotion: String,
@@ -123,10 +125,11 @@ fun EmotionButton(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            Text(
-                text = emoji,
-                fontSize = 28.sp,
-                modifier = Modifier.padding(bottom = 4.dp)
+            AnimatedEmotion(
+                emotionType = getEmotionType(emotion),
+                emoji = emoji,
+                modifier = Modifier.padding(bottom = 4.dp),
+                size = 32f
             )
             Text(
                 text = emotion,
@@ -150,11 +153,21 @@ fun AddMoodDescriptionDialog(
     androidx.compose.material3.AlertDialog(
         onDismissRequest = onDismiss,
         title = {
-            Text(
-                text = "$emoji $emotion",
-                fontSize = 20.sp,
-                fontWeight = FontWeight.Bold
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                AnimatedEmotion(
+                    emotionType = getEmotionType(emotion),
+                    emoji = emoji,
+                    size = 24f
+                )
+                Text(
+                    text = emotion,
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
         },
         text = {
             Column {

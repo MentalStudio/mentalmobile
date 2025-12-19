@@ -32,6 +32,8 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import mentalpro.mentalmobile.data.MoodEntry
+import mentalpro.mentalmobile.ui.components.AnimatedEmotion
+import mentalpro.mentalmobile.ui.components.getEmotionType
 import mentalpro.mentalmobile.ui.theme.EmotionAngryDark
 import mentalpro.mentalmobile.ui.theme.EmotionAngryLight
 import mentalpro.mentalmobile.ui.theme.EmotionAnxiousDark
@@ -139,9 +141,11 @@ fun MoodHistoryItem(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.weight(1f)
                 ) {
-                    Text(
-                        text = mood.emoji,
-                        fontSize = 36.sp
+                    AnimatedEmotion(
+                        emotionType = getEmotionType(mood.emotion),
+                        emoji = mood.emoji,
+                        modifier = Modifier,
+                        size = 36f
                     )
                     Column(modifier = Modifier.weight(1f)) {
                         Text(

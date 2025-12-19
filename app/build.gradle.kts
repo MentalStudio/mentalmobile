@@ -29,6 +29,10 @@ android {
                 "proguard-rules.pro"
             )
         }
+        debug {
+            isDebuggable = true
+            applicationIdSuffix = ".debug"
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
@@ -64,6 +68,9 @@ dependencies {
     
     // Coil for image loading
     implementation(libs.coil.compose)
+    
+    // Lottie for animations
+    implementation(libs.lottie.compose)
     
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
